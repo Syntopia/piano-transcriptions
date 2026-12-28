@@ -1,4 +1,4 @@
-.PHONY: run pages test run-local test-local recover beams pedal
+.PHONY: run pages test run-local test-local recover beams pedal evans-scores
 PYTHON = UV_CACHE_DIR=/tmp/solar-uv uv run --offline --no-project --python /usr/bin/python3 python -B
 
 run: pages
@@ -24,3 +24,7 @@ recover:
 
 pedal:
 	UV_CACHE_DIR=/tmp/solar-uv uv run --offline --no-project --python /usr/bin/python3 python -B -m src.track_pedal
+
+evans-scores:
+	$(PYTHON) -m src.evans_xml
+	node src/print_scores.cjs --evans

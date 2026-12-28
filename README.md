@@ -31,8 +31,13 @@ Run `make pages` to regenerate the same directory locally.
 
 The public site plays MIDI performance data with licensed instrument sounds.
 See [instrument credits](CREDITS.md) for sources, edits, and licenses.
-All 15 pieces have MIDI downloads. Solar, Lingus, Summertime, Toccatina and
-Caribe also have printable PDF scores and editable MusicXML files.
+All 15 pieces have MIDI downloads, printable PDF scores and editable MusicXML
+files. For the Bill Evans tracks the MusicXML follows the written rhythms in
+the player. The MIDI files retain performance timing, pedal and pitch bends.
+
+To regenerate the Bill Evans scores, run `make evans-scores` with Node.js,
+Playwright and Chrome installed. The Pages build uses the checked-in exports.
+
 The build includes the score displays and performance data.
 It excludes uploads, original recordings, performance-derived audio samples,
 comparison clips and earlier studies.

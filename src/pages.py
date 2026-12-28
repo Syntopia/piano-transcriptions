@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 import shutil
 
-SCORE_EXPORTS = ("solar", "lingus", "summertime", "kapustin", "caribe")
-SONGS = (*SCORE_EXPORTS, *(f"evans/{n:02}" for n in range(1, 11)))
+SONGS = ("solar", "lingus", "summertime", "kapustin", "caribe",
+         *(f"evans/{n:02}" for n in range(1, 11)))
 ASSETS = """
 index.html pieces.js practice.css practice.js playback.js voices.js score-pedal.js staves.js
 kapustin/piano.js kapustin/player.css summertime/player.css
@@ -68,9 +68,7 @@ def build(output):
         (output / folder).mkdir(parents=True, exist_ok=True)
         (output / page).write_text(public_page(page), encoding="utf-8")
         midi, = folder.glob("*.mid")
-        downloads = [midi]
-        if song in SCORE_EXPORTS:
-            downloads.extend([midi.with_suffix(".pdf"), midi.with_suffix(".musicxml")])
+        downloads = (midi, midi.with_suffix(".pdf"), midi.with_suffix(".musicxml"))
         for source in (*downloads, folder / "notes.json", folder / "systems.html"):
             shutil.copyfile(source, output / source)
         print(f"Built {page} with {', '.join(path.name for path in downloads)}")

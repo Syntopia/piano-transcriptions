@@ -1,6 +1,6 @@
 // Run from the project root with Node, Playwright and local Chrome.
 const {chromium}=require('playwright');
-const {readFileSync}=require('node:fs');
+const {readFileSync,readdirSync}=require('node:fs');
 
 const trio='Approximate transcription · Rhythm and bar lines estimated from the recording';
 const scores=[
@@ -12,6 +12,14 @@ const scores=[
   ['lingus','Lingus','Snarky Puppy',
     'Concert pitch · Estimated from the recording · Silent parts omitted · Bends in semitones',1830,84],
 ];
+
+function evansScores() {
+  return Array.from({length:10},(_,i)=>{
+    const folder='evans/'+String(i+1).padStart(2,'0');
+    const [midi]=readdirSync(folder).filter(name=>name.endsWith('.mid'));
+    return [folder,midi.slice(0,-4),'Bill Evans · You Must Believe in Spring',trio,1550,100];
+  });
+}
 
 async function printScore(browser,[folder,title,artist,subtitle,limit,width]) {
   const page=await browser.newPage();
@@ -56,7 +64,7 @@ async function printScore(browser,[folder,title,artist,subtitle,limit,width]) {
     '--host-resolver-rules=MAP * ~NOTFOUND','--proxy-server=http://127.0.0.1:1'
   ]});
   try {
-    for (const score of scores) await printScore(browser,score);
+    for (const score of process.argv.includes('--evans') ? evansScores() : scores) await printScore(browser,score);
   } finally {
     await browser.close();
   }

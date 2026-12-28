@@ -66,6 +66,8 @@
 !/caribe/Caribe.musicxml
 !/lingus/Lingus.pdf
 !/lingus/Lingus.musicxml
+!/evans/[0-9][0-9]/*.pdf
+!/evans/[0-9][0-9]/*.musicxml
 __pycache__/
 *.pyc
 node_modules/

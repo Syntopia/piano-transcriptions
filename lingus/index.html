@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingus · Snarky Puppy — Ensemble</title>
+<link rel="stylesheet" href="player.css?v=synth1">
+<script type="module" src="player.js?v=hands"></script>
+<link rel="stylesheet" href="/piano/view.css">
+<link rel="stylesheet" href="/practice.css">
+<link rel="stylesheet" href="mixer.css">
+<main>
+<header>
+<div><h1><select id="song" aria-label="Song" autocomplete="off"><option value="/">Solar</option><option value="/lingus/" selected>Lingus</option><option value="/summertime/">Summertime</option><option value="/kapustin/">Toccatina</option><option value="/caribe/">Caribe</option></select><svg class="ico" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></h1><div class="artist">Snarky Puppy<span>Recording　10:43</span></div></div>
+<div class="downloads">
+<a href="Lingus.mid" download>MIDI</a>
+<a href="Lingus.musicxml" download>MusicXML</a>
+<a id="pdf" href="Lingus.pdf" download><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Score PDF</a>
+<a href="/upload/"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>Upload audio</a>
+</div>
+</header>
+<section class="panel" aria-label="Score and playback">
+<div class="row"><div><strong id="meter">5/4</strong>　<span id="tempo">≈ 146 bpm</span></div>
+<div class="nav">
+<button id="prev" aria-label="Previous system"><svg class="ico" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<b id="range"></b>
+<button id="next" aria-label="Next system"><svg class="ico" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div></div>
+<div id="sheet" aria-label="Select a bar to seek"></div>
+<div class="transport">
+<button id="reset" title="Return to start" aria-label="Return to start"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14m14 0L9 12l10-7z" fill="currentColor"/></svg></button>
+<button id="play" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><path id="symbol" d="M6 3.5v17L21 12z"/></svg></button>
+<output><b id="time">0:00</b><span> / <span id="total">10:43</span></span></output>
+<input id="progress" type="range" min="0" max="643448" step="1" value="0" aria-label="Position in recording">
+<select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option></select>
+<label>Reverb <input id="reverb" type="range" min="0" max="60" value="20" aria-label="Reverb"><output id="amount" for="reverb">20%</output></label>
+<div id="source" role="group" aria-label="Playback source">
+<button aria-pressed="true" data-source="mix">Mix</button>
+<button aria-pressed="false" data-source="original" data-recording="original.ogg">Original</button>
+</div>
+</div>
+</section>
+<div class="keys-head">
+  <strong id="position">Pickup</strong>
+  <span class="bend">Pitch <i aria-hidden="true"></i><b id="bend">0.00 st</b></span>
+  <span id="vibrato">Vibrato <i aria-hidden="true"></i></span>
+  <div class="hands">
+    <span class="right"><strong id="featured">Guitar</strong> <b id="leadNote"></b></span>
+    <span class="left">Bass <b id="bassNote"></b></span>
+    <span>Drums <b id="hit"></b></span>
+  </div>
+<div id="dimension" role="group" aria-label="Keyboard view"><button aria-pressed="false">2D</button><button aria-pressed="true">3D</button></div></div>
+<div id="keys" role="img" aria-label="Keyboard from C1 to C7 highlighting the audible parts"></div>
+<div id="piano-view" data-instrument="synth" role="img" aria-label="3D synthesizer with two hands on electric piano, then left-hand pitch and vibrato controls."></div>
+<p id="fingering">Left hand · middle finger for bend (±2 st), index for vibrato　 Right hand · 1 thumb to 5 little finger</p>
+<footer>
+  <p id="status" role="status">Loading score…</p>
+  <details><summary>About the sounds</summary>
+    <p>The synth uses harmonic synthesis. The wheels show estimated bends and vibrato for the synth, lead guitar, trumpet and saxophone. Horn parts playing in unison can share the same pitch movement. Mix and individual instruments play the MIDI score in real time. Guitar uses soft distortion and a slow flanger. Picked and muted guitar, bass plucks, kick, snare, toms and cowbell use sounds reconstructed from the recording. HA2 and HA3 also use hi-hat and cymbal samples from the recording. The other kit sounds, electric piano, open and muted trumpet and saxophone use samples from Frank Wen’s FluidR3 GM. Original uses the browser’s time stretching.</p>
+    <p>The eight parts are estimates from the stereo recording. Horn doublings, electric piano voicings and notes under the solos are especially uncertain. The separate percussion part is the cowbell-like sound at 6:07. Triangles mark its hits.</p>
+    <p>The opening shows the muted guitar figure arranged for keys. Guitar bend markings show the largest pitch changes in semitones. No separate guitar line could be distinguished reliably under the keyboard solo. Silent instruments are omitted from each system. The 3D keyboard follows both hands on electric piano from 4:23, then the synth pickup at 4:59. Solo a pitched part to follow it on the keyboard. Bass is shown at its sounding pitch in 2D.</p>
+    <p>Original includes the audience at the end. MIDI ends after the final notes decay.</p>
+  </details>
+</footer>
+</main>
+</html>

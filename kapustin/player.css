@@ -1,0 +1,6 @@
+#chord{font-size:18px;font-weight:700;line-height:24px;width:7em}
+.measure [data-chord].sounding{color:var(--right)}
+.hands span.left{color:var(--left)}
+@media(max-width:650px){
+  #chord{font-size:15px;width:auto}
+}

@@ -1,0 +1,44 @@
+from html import unescape
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+import unittest
+
+from src.pages import build, samples
+
+
+class PagesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        preview = TemporaryDirectory()
+        cls.addClassCleanup(preview.cleanup)
+        cls.site = Path(preview.name) / "piano-transcriptions"
+        build(cls.site)
+
+    def test_only_licensed_audio(self):
+        files = [p for p in self.site.rglob("*") if p.is_file()]
+        self.assertEqual({p.relative_to(self.site).as_posix() for p in files if p.suffix == ".flac"},
+                         set(samples()))
+        for path in files:
+            with self.subTest(path=path):
+                self.assertIn(path.suffix, {"", ".md", ".txt", ".mid", ".html", ".json", ".js", ".css", ".flac"})
+                if path.suffix in {".html", ".js", ".json"}:
+                    self.assertNotIn(b"data:audio", path.read_bytes())
+                if path.suffix == ".flac":
+                    self.assertFalse(path.stem.startswith(("head", "chop", "pick", "trio", "live", "pluck", "room")))
+                    self.assertEqual(path.read_bytes()[:4], b"fLaC")
+
+    def test_pages_and_downloads(self):
+        pages = list(self.site.rglob("index.html"))
+        self.assertEqual(len(pages), 15)
+        self.assertEqual(len(list(self.site.rglob("*.mid"))), 15)
+        for page in pages:
+            with self.subTest(page=page):
+                html = unescape(page.read_text())
+                self.assertNotRegex(html, r'data-recording|/upload/|\.mp3|\.ogg|\.musicxml|\.pdf')
+                self.assertIn("CREDITS.md", html)
+                midi, = re.findall(r'href="([^"]+\.mid)" download', html)
+                self.assertEqual((page.parent / midi).read_bytes()[:4], b"MThd")
+                for url in re.findall(r'(?:href|src)="([^"]+)"', html):
+                    target = (page.parent / url.split("?")[0]).resolve()
+                    self.assertTrue(target.is_relative_to(self.site.resolve()) and target.is_file(), url)

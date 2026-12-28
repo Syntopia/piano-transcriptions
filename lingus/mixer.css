@@ -1,0 +1,6 @@
+#sheet .measure [data-note].active{color:var(--right)}
+#sheet .measure [data-note^="6-"].active{color:var(--left)}
+#sheet .measure :is([data-note^="7-"],[data-note^="8-"]).active{color:#5d7186}
+#featured{min-width:8ch}
+#sheet .measure .lower [data-note].active{color:var(--left)}
+#sheet .measure [data-note].active circle{stroke:none}

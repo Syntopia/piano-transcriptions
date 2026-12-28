@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freddie Freeloader · Bill Evans</title>
+<link rel="stylesheet" href="/lingus/player.css?v=synth1">
+<link rel="stylesheet" href="/summertime/player.css">
+<script type="module" src="/lingus/player.js?v=full"></script>
+<link rel="stylesheet" href="/piano/view.css">
+<link rel="stylesheet" href="/practice.css">
+<main>
+<header>
+<div><h1><select id="song" aria-label="Song" autocomplete="off"><option value="/">Solar</option><option value="/lingus/">Lingus</option><option value="/summertime/">Summertime</option><option value="/kapustin/">Toccatina</option><option value="/caribe/">Caribe</option></select><svg class="ico" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></h1><div class="artist">Bill Evans<span>MIDI + original　7:39</span></div></div>
+<div class="downloads">
+<a href="Freddie Freeloader.mid" download>MIDI</a>
+<a href="/upload/"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>Upload audio</a>
+</div>
+</header>
+<section class="panel" aria-label="Score and playback">
+<div class="row"><div><strong>4/4</strong>　<span id="tempo">≈ 293 bpm</span></div>
+<div class="nav">
+<button id="prev" aria-label="Previous system"><svg class="ico" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<b id="range"></b>
+<button id="next" aria-label="Next system"><svg class="ico" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div></div>
+<div id="sheet" aria-label="Select a bar to seek"></div>
+<div class="transport">
+<button id="reset" title="Return to start" aria-label="Return to start"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14m14 0L9 12l10-7z" fill="currentColor"/></svg></button>
+<button id="play" aria-label="Play"><svg class="ico" viewBox="0 0 24 24"><path id="symbol" d="M6 3.5v17L21 12z"/></svg></button>
+<output><b id="time">0:00</b><span> / <span id="total">7:39</span></span></output>
+<input id="progress" type="range" min="0" max="459840" step="1" value="0" aria-label="Position in song">
+<select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option></select>
+<label>Reverb <input id="reverb" type="range" min="0" max="60" value="22" aria-label="Reverb"><output id="amount" for="reverb">22%</output></label>
+<div id="source" role="group" aria-label="Playback source">
+<button aria-pressed="true" data-source="mix">Mix</button>
+<button aria-pressed="false" data-source="piano">Piano</button>
+<button aria-pressed="false" data-source="bass">Bass</button>
+<button aria-pressed="false" data-source="drums">Drums</button>
+<button aria-pressed="false" data-source="original" data-recording="/Bill Evans - You Must Believe In Spring/09 - Freddie Freeloader.mp3">Original</button>
+</div>
+</div>
+</section>
+<div class="keys-head">
+  <strong id="position">Bar 1</strong>
+  <span id="chord" title="Estimated chord"></span>
+  <div class="hands">
+    <span class="right">Right hand</span>
+    <span class="left">Left hand</span>
+    <span>Bass <b id="bassNote"></b><b id="bassBend" title="Estimated pitch bend in cents"></b></span>
+    <span>Drums <b id="hit"></b></span>
+  </div>
+<div id="dimension" role="group" aria-label="Keyboard view"><button aria-pressed="false">2D</button><button aria-pressed="true">3D</button></div></div>
+<div id="keys" role="img" aria-label="Keyboard from A0 to C8 highlighting both piano hands"></div>
+<div id="piano-view" data-instrument="piano" role="img" aria-label="3D piano with both hands and suggested fingering"></div>
+<footer>
+  <p id="status" role="status">Loading score…</p>
+  <details><summary>About the transcription</summary>
+    <p>Bill Evans · You Must Believe In Spring · Track 09. Piano, bass and drums were transcribed from the recording. Notes, hand assignments, pedal, drum articulations, chords and bar lines are estimates. Bass sounds an octave below the staff. Crosses indicate cymbals and side stick.</p>
+    <p>Mix and the individual instruments play the transcribed MIDI notes in real time. Original plays the recorded performance. Speed changes preserve pitch.</p>
+    <p>The fretless bass follows estimated slides and vibrato from the recording. The signed value beside the bass note shows the bend in cents (100 cents per semitone). Bass and drums use Frank Wen’s FluidR3 GM.</p>
+    <p>The piano uses repitched, layered samples of the bitKlavier Grand (Steinway D, CC BY 4.0). Recorded by Andrés Villalta, played by Matt Wang, edited by Jeff Gordon, Katie Chou, Christien Ayers, Matt Wang and Dan Trueman. Produced by Dan Trueman with support from Princeton University.</p>
+  </details>
+</footer>
+</main>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload audio · Solar</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="upload.js"></script>
+
+<main>
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Solar player</a>
+  <h1>Upload audio</h1>
+  <section id="drop">
+    <svg class="wave" viewBox="0 0 196 72" aria-hidden="true">
+      <path d="M3 34v4m9-9v14m9-19v24m9-18v12m9-24v36m9-44v52m9-36v20m9-28v36m9-50v64m9-48v32m9-23v14m9-31v48m9-38v28m9-20v12m9-33v54m9-46v38m9-28v18m9-14v10m9-20v30m9-25v20m9-16v12m9-8v4"/>
+    </svg>
+    <h2>Drop an audio file here</h2>
+    <p>WAV, MP3, M4A, AAC, FLAC, OGG, OPUS, AIF, AIFF, WEBM, WMA, CAF</p>
+    <input id="file" type="file" accept=".wav,.mp3,.m4a,.aac,.flac,.ogg,.opus,.aif,.aiff,.webm,.wma,.caf" hidden>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Choose file</button>
+  </section>
+  <progress hidden max="100" aria-label="Upload progress"></progress>
+  <div role="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
+    <span>Files save automatically to <strong>uploads/</strong> in this project.</span>
+  </div>
+</main>
+</html>

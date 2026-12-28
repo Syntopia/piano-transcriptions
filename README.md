@@ -29,9 +29,11 @@ Run `make pages` to regenerate the same directory locally.
 
 The public site plays MIDI performance data with licensed instrument sounds.
 See [instrument credits](CREDITS.md) for sources, edits, and licenses.
-The build includes the score displays, performance data, and MIDI downloads.
+All 15 pieces have MIDI downloads. Solar, Lingus, Summertime, Toccatina and
+Caribe also have printable PDF scores and editable MusicXML files.
+The build includes the score displays and performance data.
 It excludes uploads, original recordings, performance-derived audio samples,
-comparison clips, earlier studies, PDF and MusicXML exports.
+comparison clips and earlier studies.
 
 The private comparison server (`make run-local`) and full development tests
 (`make test-local`) require the original workspace assets. These files are

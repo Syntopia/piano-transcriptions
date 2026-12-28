@@ -56,6 +56,16 @@
 *.zip
 *.pdf
 *.musicxml
+!/solar/Solar.pdf
+!/solar/Solar.musicxml
+!/kapustin/Toccatina.pdf
+!/kapustin/Toccatina.musicxml
+!/summertime/Summertime.pdf
+!/summertime/Summertime.musicxml
+!/caribe/Caribe.pdf
+!/caribe/Caribe.musicxml
+!/lingus/Lingus.pdf
+!/lingus/Lingus.musicxml
 __pycache__/
 *.pyc
 node_modules/

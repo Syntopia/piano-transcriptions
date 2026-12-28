@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 import shutil
 
-SONGS = ("solar", "lingus", "summertime", "kapustin", "caribe",
-         *(f"evans/{n:02}" for n in range(1, 11)))
+SCORE_EXPORTS = ("solar", "lingus", "summertime", "kapustin", "caribe")
+SONGS = (*SCORE_EXPORTS, *(f"evans/{n:02}" for n in range(1, 11)))
 ASSETS = """
 practice.css practice.js playback.js voices.js score-pedal.js staves.js
 kapustin/piano.js kapustin/player.css summertime/player.css
@@ -43,7 +43,8 @@ def public_page(page):
     root = "../" * len(page.parent.parts) or "./"
     html = page.read_text(encoding="utf-8")
     # Keep the score notes, removing controls and descriptions for local media.
-    html = re.sub(r'^<a (?!href="[^"]+\.mid").*\n|^<button .*data-recording=.*\n', '', html, flags=re.M)
+    html = re.sub(r'^<a (?![^>]*href="[^"]+\.(?:mid|pdf|musicxml)" download).*\n|^<button .*data-recording=.*\n',
+                  '', html, flags=re.M)
     html = re.sub(r'^    <p>.*(?:Original|samples|FluidR3|\.mp3|drum feature).*\n', '', html, flags=re.M)
     html = html.replace("MIDI + original", "MIDI").replace("Recording　", "MIDI　")
     html = html.replace("Position in recording", "Position in score")
@@ -67,9 +68,12 @@ def build(output):
         (output / folder).mkdir(parents=True, exist_ok=True)
         (output / page).write_text(public_page(page), encoding="utf-8")
         midi, = folder.glob("*.mid")
-        for source in (midi, folder / "notes.json", folder / "systems.html"):
+        downloads = [midi]
+        if song in SCORE_EXPORTS:
+            downloads.extend([midi.with_suffix(".pdf"), midi.with_suffix(".musicxml")])
+        for source in (*downloads, folder / "notes.json", folder / "systems.html"):
             shutil.copyfile(source, output / source)
-        print(f"Built {page} with {midi.name}")
+        print(f"Built {page} with {', '.join(path.name for path in downloads)}")
 
 
 if __name__ == "__main__":

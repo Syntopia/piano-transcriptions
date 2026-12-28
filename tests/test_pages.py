@@ -31,7 +31,10 @@ class PagesTest(unittest.TestCase):
                     self.assertEqual(path.read_bytes()[:4], b"fLaC")
 
     def test_pages_and_downloads(self):
-        pages = list(self.site.rglob("index.html"))
+        home = (self.site / "index.html").read_text()
+        self.assertIn('content="0; url=./evans/07/"', home)
+        self.assertIn("Theme From M*A*S*H", (self.site / "evans/07/index.html").read_text())
+        pages = list(self.site.glob("*/**/index.html"))
         self.assertEqual(len(pages), 15)
         self.assertEqual(len(list(self.site.rglob("*.mid"))), 15)
         self.assertEqual(len(list(self.site.rglob("*.pdf"))), 5)

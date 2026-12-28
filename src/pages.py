@@ -7,7 +7,7 @@ import shutil
 SCORE_EXPORTS = ("solar", "lingus", "summertime", "kapustin", "caribe")
 SONGS = (*SCORE_EXPORTS, *(f"evans/{n:02}" for n in range(1, 11)))
 ASSETS = """
-practice.css practice.js playback.js voices.js score-pedal.js staves.js
+index.html pieces.js practice.css practice.js playback.js voices.js score-pedal.js staves.js
 kapustin/piano.js kapustin/player.css summertime/player.css
 lingus/guitar.js lingus/mixer.css lingus/mixer.js lingus/player.css lingus/player.js lingus/synth.js
 piano/fingering.js piano/hand.js piano/kinematics.js piano/scene.js piano/synth.js piano/view.css piano/view.js
@@ -64,7 +64,7 @@ def build(output):
         shutil.copyfile(name, target)
     for song in SONGS:
         folder = Path(song)
-        page = Path("index.html") if song == "solar" else folder / "index.html"
+        page = folder / "index.html"
         (output / folder).mkdir(parents=True, exist_ok=True)
         (output / page).write_text(public_page(page), encoding="utf-8")
         midi, = folder.glob("*.mid")

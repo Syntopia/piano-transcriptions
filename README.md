@@ -7,8 +7,10 @@ adjustable speed, looping, and individual instrument controls. Choose a piece
 from the title menu. Click a note while paused to preview it, or use **MIDI**
 to download the performance.
 
-The collection includes Solar, Lingus, Summertime, Toccatina, Caribe, and ten
-Bill Evans trio tracks. The scores, timing and fingerings are estimates.
+The player opens on Bill Evans’s “Theme From M\*A\*S\*H”. The collection
+includes ten Bill Evans trio tracks, Solar (Keith Jarrett), Lingus (Snarky Puppy),
+Summertime (Doky Brothers), Toccatina (Nikolai Kapustin), and Caribe
+(Michel Camilo Trio). The scores, timing and fingerings are estimates.
 
 ## Run locally
 

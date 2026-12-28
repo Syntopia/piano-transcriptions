@@ -23,10 +23,28 @@ async function openPlayer(t, song='kapustin') {
       return start.call(this, when, ...args);
     };
   });
-  await page.goto(base+song+'/');
+  await page.goto(song ? base+song+'/' : base);
   await page.waitForSelector('#play:enabled');
   return page;
 }
+
+test('the piece picker opens on M*A*S*H and links to the Doky Brothers score', async t => {
+  const page = await openPlayer(t, '');
+  assert.equal(await page.textContent('#song'), 'Theme From M*A*S*H');
+  await page.click('#song');
+  assert.equal(await page.locator('#pieces a').count(), 15);
+  assert.equal(await page.getAttribute('#pieces [aria-current]', 'href'), page.url());
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await page.evaluate(() => document.activeElement.pathname), '/evans/08/');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'song');
+  await page.setViewportSize({width:390, height:844});
+  await page.click('#song');
+  await page.getByRole('link', {name:/Summertime.*Doky Brothers/}).click();
+  await page.waitForURL('**/summertime/');
+  assert.equal(await page.textContent('#song'), 'Summertime');
+  assert.match(await page.textContent('.artist'), /Doky Brothers/);
+});
 
 test('reverb stays adjustable on every MIDI part and bypasses the recording', async t => {
   const page = await openPlayer(t, 'summertime');

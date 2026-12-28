@@ -1,3 +1,4 @@
+import {piecePicker} from '../pieces.js';
 import {band,mixer} from './mixer.js';
 import {midiPlayer} from '../playback.js';
 import {setNotes,renderPiano} from '../piano/view.js?v=hands';
@@ -12,8 +13,7 @@ const synth = $('piano-view').dataset.instrument==='synth';
 const soloPiano = $('piano-view').dataset.instrument==='solo';
 const parts = synth ? band : soloPiano ? ['right','left'] : ['right','left','bass','drums'];
 const duration = Number($('progress').max);
-const root=new URL('../',import.meta.url).pathname;
-const directory=new URL('.',location.href).pathname===root ? './solar/' : './';
+piecePicker($('song'));
 const firstBar = 1;
 const bassBend = $('bassBend');
 const allParts=new Set(parts);
@@ -50,22 +50,6 @@ let audio, score, measures, frame, preview, current = -1;
 const scoreView=practice(seek,sheetTime);
 const controls = document.querySelectorAll('.panel button, .panel input, .panel select');
 controls.forEach(control => control.disabled = true);
-for (const option of $('song').options) option.value=root+option.value.slice(1);
-const album=document.createElement('optgroup');
-album.label='Bill Evans · You Must Believe In Spring';
-const titles=[
-  'B Minor Waltz','You Must Believe In Spring',"Gary’s Theme",'We Will Meet Again',
-  'The Peacocks','Sometime Ago','Theme From M*A*S*H','Without A Song',
-  'Freddie Freeloader','All Of You'
-];
-titles.forEach((title,i)=>{
-  const path=root+'evans/'+String(i+1).padStart(2,'0')+'/';
-  album.append(new Option(title,path,false,new URL('.',location.href).pathname===path));
-});
-$('song').append(album);
-$('song').onchange = e => location.assign(e.target.value);
-window.addEventListener('pageshow', () => $('song').value = location.pathname.replace(/index\.html$/, ''));
-
 function timeLabel(ms) {
   const sec=Math.floor(Math.max(0,ms-score.grid[0])/1000);
   return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
@@ -326,9 +310,9 @@ async function recording(path) {
 }
 async function start() {
   console.info('Loading score',location.pathname);
-  score=await (await fetchFile(directory+'notes.json')).json();
+  score=await (await fetchFile('notes.json')).json();
   if (bassBend) console.info('Loaded bass pitch curves',Object.keys(score.bassSlides).length);
-  $('sheet').innerHTML=await (await fetchFile(directory+'systems.html')).text();
+  $('sheet').innerHTML=await (await fetchFile('systems.html')).text();
   const systems=[...document.querySelectorAll('.system')];
   pedalPaths=drawPedal(systems,score);
   const settings=staffControls(parts);
